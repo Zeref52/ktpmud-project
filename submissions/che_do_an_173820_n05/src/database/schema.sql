@@ -1,18 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
 -- =========================================================
 -- HỆ THỐNG KIỂM SOÁT CHẾ ĐỘ ĂN
 -- PostgreSQL 14+
 -- File: database/schema.sql
---
--- Cách chạy:
---   1. Tạo database diet_control nếu chưa có.
---   2. Kết nối vào database diet_control.
---   3. Chạy file này bằng psql:
---        psql -U <user> -d diet_control -f schema.sql
---
--- Lưu ý: File này tạo cấu trúc bảng và chỉ mục, không tạo database.
 -- =========================================================
-
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- ---------------------------------------------------------
 -- 1. USERS
@@ -26,6 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'user'
         CHECK (role IN ('user', 'admin')),
+    token_version INTEGER NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMP
 );
@@ -34,7 +28,6 @@ CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
 
 -- ---------------------------------------------------------
 -- 2. PROFILES
--- Mỗi người dùng có tối đa một hồ sơ.
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS profiles (
     profile_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -57,16 +50,13 @@ CREATE TABLE IF NOT EXISTS profiles (
 
 -- ---------------------------------------------------------
 -- 3. FOODS
--- Đơn vị dinh dưỡng phải được thống nhất trong dữ liệu:
--- calories: kcal; carbs/protein/fat/fiber/sugar/sodium: gram hoặc mg
--- theo quy ước được nhóm ghi rõ trong Data Dictionary.
--- serving_size là khối lượng/thể tích của khẩu phần được mô tả.
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS foods (
     food_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(255) NOT NULL,
     category VARCHAR(100),
     serving_size DECIMAL(8,2) CHECK (serving_size > 0),
+    serving_unit VARCHAR(20) NOT NULL DEFAULT 'g',
     calories DECIMAL(8,2) CHECK (calories >= 0),
     carbs DECIMAL(8,2) CHECK (carbs >= 0),
     protein DECIMAL(8,2) CHECK (protein >= 0),
@@ -85,7 +75,6 @@ CREATE INDEX IF NOT EXISTS idx_foods_verified ON foods(is_verified);
 
 -- ---------------------------------------------------------
 -- 4. MEALS
--- date được giữ theo tên cột trong schema ban đầu.
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS meals (
     meal_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -127,7 +116,6 @@ CREATE INDEX IF NOT EXISTS idx_meal_items_food ON meal_items(food_id);
 
 -- ---------------------------------------------------------
 -- 6. GOALS
--- Một người dùng có tối đa một mục tiêu đang được lưu trong bảng.
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS goals (
     goal_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -150,7 +138,6 @@ CREATE TABLE IF NOT EXISTS goals (
     )
 );
 
--- UNIQUE(user_id) đã tạo chỉ mục cho user_id; không tạo index trùng.
 -- ---------------------------------------------------------
 -- 7. ALERTS
 -- ---------------------------------------------------------
@@ -174,7 +161,6 @@ CREATE INDEX IF NOT EXISTS idx_alerts_user_read
 
 -- ---------------------------------------------------------
 -- 8. AUDIT_LOGS
--- Giữ lịch sử thao tác kể cả khi tài khoản bị xóa; user_id thành NULL.
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS audit_logs (
     log_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -208,8 +194,6 @@ CREATE INDEX IF NOT EXISTS idx_reports_user ON reports(user_id);
 
 -- ---------------------------------------------------------
 -- 10. DELEGATIONS
--- Đề xuất bổ sung cho chức năng ủy quyền người nhà.
--- owner_user_id: người cấp quyền; delegate_user_id: người được cấp quyền.
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS delegations (
     delegation_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -235,11 +219,112 @@ CREATE INDEX IF NOT EXISTS idx_delegations_delegate_status
     ON delegations(delegate_user_id, status);
 
 -- =========================================================
--- Ghi chú đồng bộ tài liệu:
--- 1. Cập nhật ERD và Data Dictionary theo đúng các bảng/cột ở trên.
--- 2. Bảng meals dùng cột "date", không phải "meal_date".
--- 3. Bảng meal_items có created_at.
--- 4. Bảng profiles có UNIQUE(user_id), quan hệ USERS 1:1 PROFILES.
--- 5. Bảng delegations là phần bổ sung đề xuất; xác nhận với SRS trước khi nộp.
--- 6. PostgreSQL tự tạo index cho PRIMARY KEY và UNIQUE constraints.
+-- GHI CHÚ
+-- 1. users.token_version dùng để quản lý phiên JWT.
+-- 2. unaccent hỗ trợ tìm kiếm tiếng Việt không dấu.
+-- 3. meals sử dụng cột date.
+-- 4. profiles có UNIQUE(user_id).
+-- 5. delegations phục vụ chức năng ủy quyền.
 -- =========================================================
+
+-- ---------------------------------------------------------
+-- BỔ SUNG 09/12: cột hồ sơ dùng cho Web App (profiles.js)
+-- ---------------------------------------------------------
+ALTER TABLE users ADD COLUMN IF NOT EXISTS first_name VARCHAR(100);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_name VARCHAR(100);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS bio TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INT NOT NULL DEFAULT 0;
+
+-- ---------------------------------------------------------
+-- BỔ SUNG 09/12: kế hoạch ăn uống (plans.js)
+-- ---------------------------------------------------------
+-- 11. PLANS
+CREATE TABLE IF NOT EXISTS plans (
+    plan_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL UNIQUE
+        REFERENCES users(user_id) ON DELETE CASCADE,
+    type VARCHAR(20) NOT NULL
+        CHECK (type IN (
+            'balanced', 'vegetables', 'regular',
+            'tracking', 'custom'
+        )),
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    duration INT NOT NULL CHECK (duration BETWEEN 1 AND 365),
+    start_date DATE NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- 12. PLAN_LOGS
+CREATE TABLE IF NOT EXISTS plan_logs (
+    log_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    plan_id UUID NOT NULL
+        REFERENCES plans(plan_id) ON DELETE CASCADE,
+    completed_date DATE NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    UNIQUE (plan_id, completed_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_plan_logs_plan
+    ON plan_logs(plan_id);
+
+-- ---------------------------------------------------------
+-- BỔ SUNG 10/12: KẾ HOẠCH CÁ NHÂN (BMI, lịch ăn theo nhịp sinh hoạt)
+-- ---------------------------------------------------------
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS goal_type VARCHAR(10)
+    CHECK (goal_type IS NULL OR goal_type IN ('lose', 'maintain', 'gain'));
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS target_weight DECIMAL(5,2)
+    CHECK (target_weight IS NULL OR target_weight > 0);
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS weekly_rate DECIMAL(4,2)
+    CHECK (weekly_rate IS NULL OR (weekly_rate >= 0 AND weekly_rate <= 1));
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS chronotype VARCHAR(20)
+    CHECK (chronotype IS NULL OR chronotype IN ('early', 'office', 'night_owl', 'night_shift'));
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS meal_schedule JSONB;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS plan_start_date DATE;
+
+-- Theo dõi cân nặng theo thời gian (vẽ lộ trình thực tế)
+CREATE TABLE IF NOT EXISTS weight_logs (
+    log_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    log_date DATE NOT NULL,
+    weight DECIMAL(5,2) NOT NULL CHECK (weight > 0 AND weight < 400),
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, log_date)
+);
+
+-- ---------------------------------------------------------
+-- BỔ SUNG 10/12: NHẬP MÓN THEO KHUNG GIỜ + KHẨU PHẦN KHÔNG CẦN CÂN
+-- ---------------------------------------------------------
+ALTER TABLE meals ADD COLUMN IF NOT EXISTS slot VARCHAR(30);
+CREATE INDEX IF NOT EXISTS idx_meals_user_date_slot ON meals(user_id, date, slot);
+
+ALTER TABLE meal_items ADD COLUMN IF NOT EXISTS portion_label VARCHAR(60);
+
+CREATE TABLE IF NOT EXISTS food_portions (
+    portion_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    food_id UUID NOT NULL REFERENCES foods(food_id) ON DELETE CASCADE,
+    unit_name VARCHAR(40) NOT NULL,
+    grams DECIMAL(8,2) NOT NULL CHECK (grams > 0),
+    is_default BOOLEAN NOT NULL DEFAULT FALSE,
+    sort_order INT NOT NULL DEFAULT 0,
+    UNIQUE (food_id, unit_name)
+);
+
+CREATE INDEX IF NOT EXISTS idx_food_portions_food ON food_portions(food_id);
+
+-- ---------------------------------------------------------
+-- Thành phần của món (ví dụ Phở bò = bánh phở + thịt bò + nước dùng + rau)
+-- Số gram tính cho 1 khẩu phần mặc định của món, lấy theo mức trung bình
+-- ---------------------------------------------------------
+CREATE TABLE IF NOT EXISTS food_components (
+    dish_id UUID NOT NULL REFERENCES foods(food_id) ON DELETE CASCADE,
+    component_id UUID NOT NULL REFERENCES foods(food_id) ON DELETE CASCADE,
+    grams DECIMAL(8,2) NOT NULL CHECK (grams > 0),
+    unit_name VARCHAR(50) NOT NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    PRIMARY KEY (dish_id, component_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_food_components_dish ON food_components(dish_id);
