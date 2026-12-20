@@ -17,7 +17,7 @@ export default function EmailInput() {
         >
           <EnvelopeIcon className="size-5 text-gray-500 dark:text-gray-400" />
         </InputGroupAddon>
-        <InputGroupInput type="email" placeholder="info@gmail.com" />
+        <InputGroupInput type="email" placeholder="info@example.com" />
       </InputGroup>
     </Field>
   );

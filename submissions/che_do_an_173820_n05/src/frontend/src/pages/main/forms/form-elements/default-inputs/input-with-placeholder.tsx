@@ -5,7 +5,7 @@ export default function InputWithPlaceholder() {
   return (
     <Field>
       <FieldLabel>Input with Placeholder</FieldLabel>
-      <Input type="text" placeholder="info@gmail.com" />
+      <Input type="text" placeholder="info@example.com" />
     </Field>
   );
 }
