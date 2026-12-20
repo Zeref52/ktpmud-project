@@ -4,7 +4,7 @@
 |---|---|
 | Phiên bản | v3 (Tuần 14), bổ sung cho [Test Report v2](TestReport_v2.md) |
 | Ngày chạy | 07/12/2026 |
-| Người lập | 20233305 (BA/Tester) |
+| Người lập | 173820_n05_tv1 (BA/Tester) |
 | Mã nguồn | repo nhóm, commit `1341aae` (07/12/2026) |
 | Môi trường | PostgreSQL 16 dựng mới từ `database/schema.sql` + `database/seed.sql`, Node.js 20, Jest 29, Supertest 7 |
 | Lệnh chạy | `npm test` trong `api-gateway`; GitHub Actions chạy tự động mỗi lần push |

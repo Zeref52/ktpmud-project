@@ -3,7 +3,7 @@
 | Mục | Nội dung |
 |---|---|
 | Phiên bản | v1 – Tuần 14 (hạn 07/12/2026) |
-| Người lập | 20233305 (tổng hợp), 20233544 (bảo mật backend), 20233410 (OCR) |
+| Người lập | 173820_n05_tv1 (tổng hợp), 173820_n05_tv3 (bảo mật backend), 173820_n05_tv2 (OCR) |
 | Phạm vi | API Gateway (`src/api-gateway`), CSDL PostgreSQL, tính năng OCR nhãn dinh dưỡng trên Web App |
 | Dữ liệu | 100% synthetic; không có dữ liệu sức khỏe thật của người dùng |
 
@@ -129,13 +129,13 @@ Claude (Anthropic) hỗ trợ soạn và rà soát tài liệu, viết bộ test
 
 | Việc | Phụ trách | Trạng thái |
 |---|---|:---:|
-| Sinh cảnh báo vượt ngưỡng (BUG-03), xuất PDF (BUG-04) | 20233544 | ✅ |
-| Ghi `audit_logs` khi đăng nhập, tạo bữa ăn | 20233544 | ✅ |
-| Tách rate limit đăng nhập | 20233544 | ✅ |
-| Giới hạn CORS theo địa chỉ Web App | 20233544 | ✅ |
-| Thêm extension `unaccent` vào `schema.sql` (BUG-09) | 20233544 | ✅ |
-| Sửa lệch ngày báo cáo ở múi giờ UTC+7 (BUG-10); chạy CI với `TZ=Asia/Ho_Chi_Minh` | 20233544 | ⬜ |
-| Đưa mật khẩu `docker-compose.yml` sang `.env` | 20233544 | ✅ |
-| Đánh giá OCR trên 20 ảnh tổng hợp (mục 4.1–4.2) | 20233305 | ✅ |
-| Đánh giá OCR trên 5 ảnh sản phẩm thật (mục 4.3) | 20233305 | ✅ |
-| Ghép OCR (bộ đọc v3) vào Web App, thêm hướng dẫn chụp và cảnh báo khi đọc dưới 3 trường | 20233410 | ⬜ |
+| Sinh cảnh báo vượt ngưỡng (BUG-03), xuất PDF (BUG-04) | 173820_n05_tv3 | ✅ |
+| Ghi `audit_logs` khi đăng nhập, tạo bữa ăn | 173820_n05_tv3 | ✅ |
+| Tách rate limit đăng nhập | 173820_n05_tv3 | ✅ |
+| Giới hạn CORS theo địa chỉ Web App | 173820_n05_tv3 | ✅ |
+| Thêm extension `unaccent` vào `schema.sql` (BUG-09) | 173820_n05_tv3 | ✅ |
+| Sửa lệch ngày báo cáo ở múi giờ UTC+7 (BUG-10); chạy CI với `TZ=Asia/Ho_Chi_Minh` | 173820_n05_tv3 | ⬜ |
+| Đưa mật khẩu `docker-compose.yml` sang `.env` | 173820_n05_tv3 | ✅ |
+| Đánh giá OCR trên 20 ảnh tổng hợp (mục 4.1–4.2) | 173820_n05_tv1 | ✅ |
+| Đánh giá OCR trên 5 ảnh sản phẩm thật (mục 4.3) | 173820_n05_tv1 | ✅ |
+| Ghép OCR (bộ đọc v3) vào Web App, thêm hướng dẫn chụp và cảnh báo khi đọc dưới 3 trường | 173820_n05_tv2 | ⬜ |

@@ -9,7 +9,7 @@
 
 ## 1. Giới thiệu sản phẩm
 
-- **Bài toán:** ghi chép ăn uống bằng giấy hoặc trí nhớ dễ sai; các ứng dụng nước ngoài thiếu món Việt và khó dùng với người lớn tuổi. Khảo sát của nhóm (31 phản hồi) cho thấy ba nhu cầu chính: dữ liệu món Việt, nhập liệu nhanh, báo cáo dễ đọc.
+- **Bài toán:** ghi chép ăn uống bằng giấy hoặc trí nhớ dễ sai; các ứng dụng nước ngoài thiếu món Việt và khó dùng với người lớn tuổi. Khảo sát nhu cầu của nhóm (N = 32, Google Forms, 02 đến 19/10/2026) cho thấy 62,5% hiện không theo dõi lượng ăn, 65,6% chỉ chịu dành tối đa 3 phút mỗi ngày, và tính năng được cần nhiều nhất là tự động tính tổng dinh dưỡng, gợi ý món theo mục tiêu (cùng 77,4%). Chi tiết: [`report/khao-sat/BaoCao_KhaoSat.md`](report/khao-sat/BaoCao_KhaoSat.md).
 - **Người dùng đích:** người quan tâm sức khỏe tự theo dõi chế độ ăn; người cao tuổi hoặc có bệnh nền (ví dụ đái tháo đường type 2) cần kiểm soát calo, đường, natri.
 - **Case study:** CS-22, slug `che_do_an` (đã được duyệt ở #106).
 - **Tính năng chính của MVP:**
@@ -45,7 +45,7 @@ flowchart LR
 
 - **Frontend:** React 19, Vite, TypeScript, Tailwind CSS 4 (dựng từ mẫu TailAdmin React, giấy phép MIT), PWA.
 - **Backend:** Node.js 22, Express 4, pg 8, jsonwebtoken 9, bcryptjs 3, helmet 7, express-rate-limit 7, pdfkit 0.17.2.
-- **CSDL:** PostgreSQL 16, 15 bảng (người dùng, hồ sơ, thực phẩm, khẩu phần, thành phần món, bữa ăn, món trong bữa, mục tiêu, cảnh báo, báo cáo, lộ trình, cân nặng, audit_logs...). ERD: `src/database/ERD_Diet_Control_7_Tables.drawio.png`.
+- **CSDL:** PostgreSQL 16, 15 bảng (người dùng, hồ sơ, thực phẩm, khẩu phần, thành phần món, bữa ăn, món trong bữa, mục tiêu, cảnh báo, báo cáo, lộ trình, cân nặng, audit_logs...). ERD v2 đủ 15 bảng: [`docs/ERD_v2.md`](docs/ERD_v2.md).
 - **Kiểm thử:** Jest 29 + Supertest 7 trên PostgreSQL thật; GitHub Actions chạy test backend và build frontend mỗi lần push.
 - **Đặc tả API:** `src/api/openapi.yaml` (OpenAPI 3.0, 39 API; xem bằng https://editor.swagger.io).
 - **Cấu trúc thư mục `src/`:**
@@ -100,28 +100,42 @@ Không commit file `.env` thật. Biến môi trường mẫu nằm trong `src/.
 
 ## 5. Hướng phát triển Tuần 11–15
 
-| Tuần | Mục tiêu | Đầu việc chính | Phụ trách (MSSV) | Tiêu chí hoàn thành | Trạng thái |
+| Tuần | Mục tiêu | Đầu việc chính | Phụ trách | Tiêu chí hoàn thành | Trạng thái |
 |:---:|---|---|---|---|:---:|
-| 11 | Cập nhật thiết kế theo góp ý | Sequence Diagram, tác nhân Use Case, các hình thức nhập liệu, timeline | 20233305 | Báo cáo, slide Tuần 11 cập nhật | Xong |
-| 12 | Nền móng và kiểm thử | Nối API với PostgreSQL, đăng ký/đăng nhập thật với bcrypt, dựng Web App, README 6 mục, Test Report v1 | 20233544 (backend), 20233410 (frontend), 20233305 (test, README) | Luồng đăng nhập → ghi bữa ăn chạy trên CSDL thật | Xong |
-| 13 | Bảo mật, hiệu năng và AI | Cảnh báo vượt ngưỡng, hồ sơ và mục tiêu; rà soát OWASP, `npm audit`; đo hiệu năng API; thử nghiệm và đánh giá OCR | 20233544, 20233410, 20233305 | Báo cáo bảo mật và đánh giá AI trong `report/` | Xong (OCR không đạt nên không đưa vào bản cuối) |
+| 11 | Cập nhật thiết kế theo góp ý | Sequence Diagram, tác nhân Use Case, các hình thức nhập liệu, timeline | tv1 | Báo cáo, slide Tuần 11 cập nhật | Xong |
+| 12 | Nền móng và kiểm thử | Nối API với PostgreSQL, đăng ký/đăng nhập thật với bcrypt, dựng Web App, README 6 mục, Test Report v1 | tv3 (backend), tv2 (frontend), tv1 (test, README) | Luồng đăng nhập → ghi bữa ăn chạy trên CSDL thật | Xong |
+| 13 | Bảo mật, hiệu năng và AI | Cảnh báo vượt ngưỡng, hồ sơ và mục tiêu; rà soát OWASP, `npm audit`; đo hiệu năng API; thử nghiệm và đánh giá OCR | tv3, tv2, tv1 | Báo cáo bảo mật và đánh giá AI trong `report/` | Xong (OCR không đạt nên không đưa vào bản cuối) |
 | 14 | Khóa code và báo cáo | Khóa code 06/12 (78 test, CI); ghép frontend và backend; báo cáo sơ bộ trên lớp 09/12; khôi phục CORS, giới hạn đăng nhập, audit_logs sau khi ghép | Cả nhóm | Demo trực tiếp luồng chính trên lớp | Xong |
-| 15 | Hoàn thiện, nghiệm thu | Triển khai online Vercel + Neon; BMI, lịch ăn theo nhịp sinh hoạt, khẩu phần, thành phần món, tự thêm món; 96 test, độ phủ 81%; video demo; review chéo; báo cáo, slide bản cuối; nộp PR 20/12 | Cả nhóm | Bản online chạy ổn định, CI xanh, PR hợp lệ trước 20/12 | Xong |
+| 15 | Hoàn thiện, nghiệm thu | Triển khai online Vercel + Neon; BMI, lịch ăn theo nhịp sinh hoạt, khẩu phần, thành phần món, tự thêm món; 96 test, độ phủ 81%; OpenAPI đủ 39 API; video demo; tài khoản demo; báo cáo khảo sát; review chéo N06; AI_USAGE, bảng phân công; báo cáo, slide bản cuối; nộp PR 20/12 | Cả nhóm | Bản online chạy ổn định, CI xanh, PR hợp lệ trước 20/12 | Xong |
 
 ## 6. Nhóm & tuân thủ
 
 - **Mã nhóm:** 173820_n05 (lớp 173820, Nhóm 5)
 - **Thành viên:**
-  - `20233305` BA / Tester: yêu cầu, SRS, RTM, danh sách ca kiểm thử, CI, quản lý Pull Request, báo cáo
-  - `20233410` Frontend: Web App React, giao diện điện thoại, PWA, video demo
-  - `20233544` Backend: API, CSDL, bảo mật, xuất PDF, triển khai, bộ test tích hợp
-- **Zero PII/PHI:** toàn bộ dữ liệu là synthetic; tài khoản demo là giả lập; ảnh chụp màn hình đã che thông tin tài khoản; kết quả khảo sát chỉ ở dạng thống kê tổng hợp.
-- **Công cụ AI đã dùng và phạm vi:** nhóm có dùng trợ lý AI để rà soát tài liệu, gợi ý cách viết test và cấu hình CI, gợi ý sửa lỗi; mọi thay đổi đều được thành viên đọc lại, chạy test và tự commit. Kết quả đánh giá thử nghiệm OCR (một tính năng AI) nằm ở `report/BaoCao_BaoMat_DanhGiaAI.md`.
+  - `173820_n05_tv1` BA / Tester: yêu cầu, SRS, RTM, khảo sát, danh sách ca kiểm thử, CI, quản lý Pull Request, triển khai, báo cáo
+  - `173820_n05_tv2` Frontend: Web App React, giao diện điện thoại, PWA, video demo
+  - `173820_n05_tv3` Backend: API, CSDL, bảo mật, xuất PDF, bộ test tích hợp, Test Report cuối
+  - Bảng phân công, đóng góp và link commit của từng người: [`PHAN_CONG.md`](PHAN_CONG.md). Bảng đối chiếu mã với họ tên, MSSV chỉ có trong bài làm nộp trên Teams.
+- **Zero PII/PHI:** không có MSSV, email hay họ tên trong bài nộp; tài khoản demo là giả lập; ảnh chụp màn hình đã che thông tin tài khoản; dữ liệu khảo sát đã ẩn danh (mã R01 đến R32, không có email, họ tên).
+- **Công cụ AI đã dùng và phạm vi:** Claude (Anthropic) và ChatGPT (OpenAI) hỗ trợ rà soát tài liệu, viết test, cấu hình CI, gợi ý mã và sửa lỗi; mọi thay đổi đều qua Pull Request, CI và được thành viên phụ trách đọc lại. Bản cuối không gọi dịch vụ AI nào. Khai báo đầy đủ theo từng công đoạn: [`AI_USAGE.md`](AI_USAGE.md).
 - **Dữ liệu lớn (>10MB):** không có.
 
 ## Cấu trúc thư mục bài nộp
 
-- `report/` Test Report (v1, v2, v3, bản cuối), báo cáo bảo mật và đánh giá AI, đặc tả trong `dac-ta/`, ảnh chụp trong `screenshots/`
-- `src/` mã nguồn bản cuối (API, Web App, CSDL, OpenAPI, CI)
-- `slides/` slide thuyết trình
-- `docs/` sơ đồ Use Case, Sequence, luồng nhập liệu, DFD
+| Tài liệu | Vị trí |
+|---|---|
+| Báo cáo cuối kỳ (Word, bản công khai) | [`report/BaoCao_CuoiKy_N05.docx`](report/BaoCao_CuoiKy_N05.docx) |
+| Slide bảo vệ | [`slides/Slide_BaoVe_N05.pptx`](slides/Slide_BaoVe_N05.pptx) |
+| Đánh giá kết quả, backlog sau đánh giá | [`report/DanhGia_KetQua.md`](report/DanhGia_KetQua.md) |
+| Quyết định kiến trúc (ADR) | [`docs/ADR.md`](docs/ADR.md) |
+| Khảo sát: báo cáo và dữ liệu ẩn danh | [`report/khao-sat/`](report/khao-sat/) |
+| SRS, RTM, User Stories, BDD, Use Case, Data Dictionary | [`report/dac-ta/`](report/dac-ta/) |
+| ERD v2 (15 bảng, khớp schema), ràng buộc, trade-off | [`docs/ERD_v2.md`](docs/ERD_v2.md) |
+| Schema, dữ liệu mẫu, ERD v1 | [`src/database/`](src/database/) |
+| OpenAPI | [`src/api/openapi.yaml`](src/api/openapi.yaml) |
+| Test Report (v1, v2, v3, bản cuối) | [`report/`](report/) |
+| Bảo mật và đánh giá AI (OCR) | [`report/BaoCao_BaoMat_DanhGiaAI.md`](report/BaoCao_BaoMat_DanhGiaAI.md), [`report/ocr_eval/`](report/ocr_eval/) |
+| Review chéo nhóm 06 | [`report/ReviewCheo_N06.md`](report/ReviewCheo_N06.md) |
+| Khai báo AI, bảng phân công | [`AI_USAGE.md`](AI_USAGE.md), [`PHAN_CONG.md`](PHAN_CONG.md) |
+| Sơ đồ Use Case, Sequence, luồng nhập liệu, DFD | [`docs/`](docs/) |
+| Ảnh chụp màn hình | [`report/screenshots/`](report/screenshots/) |

@@ -4,7 +4,7 @@
 |---|---|
 | Phiên bản | v2 (Tuần 13) – bổ sung cho [Test Report v1](TestReport_v1.md) |
 | Ngày chạy | 04/12/2026 |
-| Người lập | 20233305 (BA/Tester) |
+| Người lập | 173820_n05_tv1 (BA/Tester) |
 | Mã nguồn | repo nhóm, commit "Migrate backend APIs to PostgreSQL" (03/12/2026) |
 | Môi trường | PostgreSQL 16 (nạp `database/schema.sql` + `database/seed.sql`, 150 món), Node.js 20+, Jest 29, Supertest 7 |
 | Lệnh chạy | `npm test` trong `src/api-gateway` (CI GitHub Actions tự dựng PostgreSQL và chạy) |
@@ -58,13 +58,13 @@
 
 | Mã | Mô tả | Mức độ | Phụ trách | Test khóa lỗi |
 |---|---|---|---|---|
-| BUG-03 | Chưa sinh cảnh báo khi vượt mục tiêu dinh dưỡng | Cao | 20233544 | TC-11-1 |
-| BUG-04 | Báo cáo chưa xuất được PDF | Cao | 20233544 | TC-12-2 |
-| BUG-05 | Tìm món không dấu không ra kết quả | Trung bình | 20233544 | TC-05-2 |
-| BUG-06 | Ngày bữa ăn lệch 1 ngày khi hiển thị theo UTC | Trung bình | 20233544 | TC-08-12 |
-| BUG-07 | Không giới hạn khối lượng tối đa | Thấp | 20233544 | TC-08-11 |
-| BUG-08 | Giá trị dinh dưỡng trả về dạng chuỗi | Thấp | 20233544 | TC-05-3 |
-| RISK-01 | Giới hạn 100 request/15 phút cho mọi API → Web App có thể bị chặn khi demo | Cao | 20233544 | – |
+| BUG-03 | Chưa sinh cảnh báo khi vượt mục tiêu dinh dưỡng | Cao | 173820_n05_tv3 | TC-11-1 |
+| BUG-04 | Báo cáo chưa xuất được PDF | Cao | 173820_n05_tv3 | TC-12-2 |
+| BUG-05 | Tìm món không dấu không ra kết quả | Trung bình | 173820_n05_tv3 | TC-05-2 |
+| BUG-06 | Ngày bữa ăn lệch 1 ngày khi hiển thị theo UTC | Trung bình | 173820_n05_tv3 | TC-08-12 |
+| BUG-07 | Không giới hạn khối lượng tối đa | Thấp | 173820_n05_tv3 | TC-08-11 |
+| BUG-08 | Giá trị dinh dưỡng trả về dạng chuỗi | Thấp | 173820_n05_tv3 | TC-05-3 |
+| RISK-01 | Giới hạn 100 request/15 phút cho mọi API → Web App có thể bị chặn khi demo | Cao | 173820_n05_tv3 | – |
 
 ## 5. Kế hoạch tiếp theo
 

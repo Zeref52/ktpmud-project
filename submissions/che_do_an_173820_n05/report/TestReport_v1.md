@@ -4,7 +4,7 @@
 |---|---|
 | Phiên bản | v1 (Tuần 12) |
 | Ngày chạy | 01/12/2026 |
-| Người lập | 20233305 (BA/Tester) |
+| Người lập | 173820_n05_tv1 (BA/Tester) |
 | Mã nguồn kiểm thử | `src/api-gateway` (commit `ccc0aaf` trên repo nhóm, ngày 28/11/2026, kèm phần sửa `index.js` + `package.json` để chạy test) |
 | Lệnh chạy | `cd src/api-gateway && npm install && npm test` |
 | Kết quả tổng | **18/18 test PASS** · 2 bộ test · thời gian chạy < 2 giây |
