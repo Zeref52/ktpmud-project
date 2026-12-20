@@ -58,7 +58,7 @@ flowchart LR
 
 ## 4. Cài đặt & cách sử dụng
 
-**Cách nhanh nhất:** mở https://dietcare-n05.vercel.app và đăng nhập bằng tài khoản demo ở đầu trang. Lần mở đầu sau một thời gian không dùng có thể chờ 5 đến 10 giây để máy chủ khởi động.
+**Cách nhanh nhất:** mở https://dietcare-n05.vercel.app và đăng nhập bằng tài khoản demo ở đầu trang. Cách dùng từng chức năng có ảnh minh họa trong [hướng dẫn sử dụng](report/HuongDanSuDung_DietCare.pdf). Lần mở đầu sau một thời gian không dùng có thể chờ 5 đến 10 giây để máy chủ khởi động.
 
 **Chạy trên máy.** Yêu cầu: Node.js 22, npm, Docker Desktop (để chạy PostgreSQL).
 
@@ -126,6 +126,7 @@ Không commit file `.env` thật. Biến môi trường mẫu nằm trong `src/.
 |---|---|
 | Báo cáo cuối kỳ (Word, bản công khai) | [`report/BaoCao_CuoiKy_N05.docx`](report/BaoCao_CuoiKy_N05.docx) |
 | Slide bảo vệ | [`slides/Slide_BaoVe_N05.pptx`](slides/Slide_BaoVe_N05.pptx) |
+| Hướng dẫn sử dụng (Word, PDF) | [`report/HuongDanSuDung_DietCare.pdf`](report/HuongDanSuDung_DietCare.pdf), [`.docx`](report/HuongDanSuDung_DietCare.docx) |
 | Đánh giá kết quả, backlog sau đánh giá | [`report/DanhGia_KetQua.md`](report/DanhGia_KetQua.md) |
 | Quyết định kiến trúc (ADR) | [`docs/ADR.md`](docs/ADR.md) |
 | Khảo sát: báo cáo và dữ liệu ẩn danh | [`report/khao-sat/`](report/khao-sat/) |

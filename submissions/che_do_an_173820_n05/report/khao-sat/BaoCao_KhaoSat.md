@@ -64,7 +64,7 @@
 
 9/32 người có ghi góp ý; 7 người ghi "không có". Hai góp ý có nội dung: "dễ thao tác là được" và "nên làm app".
 
-## 3. Từ phản hồi đến quyết định sản phẩm
+## 3. Nhóm đã dùng kết quả khảo sát thế nào
 
 | Phát hiện | Quyết định trong DietCare | Trạng thái |
 |---|---|---|

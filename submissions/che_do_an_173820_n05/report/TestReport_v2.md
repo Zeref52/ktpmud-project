@@ -1,4 +1,4 @@
-# Test Report v2 — Kiểm thử tích hợp với PostgreSQL (che_do_an_173820_n05)
+# Test Report v2: Kiểm thử tích hợp với PostgreSQL (che_do_an_173820_n05)
 
 | Mục | Nội dung |
 |---|---|

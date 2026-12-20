@@ -505,7 +505,7 @@ paths:
           application/json:
             schema:
               type: object
-              required: [type]
+              required: [type, title, description]
               properties:
                 type: { type: string, enum: [balanced, vegetables, regular, tracking, custom] }
                 title: { type: string }

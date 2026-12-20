@@ -1,4 +1,4 @@
-# Test Report v3 — Kiểm thử lại sau khi sửa lỗi (che_do_an_173820_n05)
+# Test Report v3: Kiểm thử lại sau khi sửa lỗi (che_do_an_173820_n05)
 
 | Mục | Nội dung |
 |---|---|

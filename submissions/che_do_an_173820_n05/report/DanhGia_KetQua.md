@@ -1,6 +1,6 @@
 # Đánh giá kết quả project DietCare (bản 20/12/2026)
 
-Chỉ số lấy từ mục tiêu ban đầu trong SRS v1.0 (`report/dac-ta/SRS_v1.0.md`) và kế hoạch MVP. Mỗi dòng ghi rõ cách đo và minh chứng; dòng nào chưa đo được thì ghi "chưa đo", không suy diễn.
+Các chỉ số lấy từ mục tiêu ban đầu trong SRS v1.0 (`report/dac-ta/SRS_v1.0.md`) và kế hoạch MVP. Dòng nào nhóm chưa đo được thì ghi "chưa đo".
 
 ## 1. Bảng mục tiêu, chỉ số, kết quả
 
@@ -35,7 +35,7 @@ Chỉ số lấy từ mục tiêu ban đầu trong SRS v1.0 (`report/dac-ta/SRS_
 
 ## 2. Kết luận
 
-Sản phẩm đạt các mục tiêu chức năng và chất lượng kỹ thuật chính của MVP, có bằng chứng bằng test tự động, CI và kiểm thử trên bản online. Phần còn yếu là bằng chứng về tác động đến người dùng: nhóm mới có khảo sát nhu cầu trước khi làm, chưa đo thời gian ghi bữa và mức hài lòng sau dùng thử. Một số NFR đặt ra ban đầu quá cao so với gói miễn phí (10.000 người dùng đồng thời, độ sẵn sàng 99,9%) và chưa được kiểm chứng.
+Phần chức năng và kỹ thuật cơ bản đạt mục tiêu, có test tự động, CI và kiểm thử trên bản online làm minh chứng. Phần yếu nhất là chưa đo được tác động tới người dùng: nhóm mới khảo sát nhu cầu lúc đầu, chưa cho người dùng thử rồi hỏi lại. Một vài NFR nhóm đặt từ đầu hơi cao so với gói miễn phí (10.000 người dùng cùng lúc, sẵn sàng 99,9%) và chưa kiểm tra được.
 
 ## 3. Backlog sau đánh giá
 

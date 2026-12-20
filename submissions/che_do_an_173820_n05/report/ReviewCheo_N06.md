@@ -1,13 +1,13 @@
-# Review chéo: Nhóm 05 đánh giá Nhóm 06
+# Review chéo - Nhóm 05 review Nhóm 06
 
 - **Nhóm được review:** 173820_n06, CS-10 `tra_cuu_thuoc`, sản phẩm ThamThuoc v1.1
 - **Nguồn review:** PR #60 trên fossbk-spec/ktpmud-project, commit `2a38ab4` (20/12/2026), thư mục `submissions/tra_cuu_thuoc_173820_n06`
 - **Phân công:** theo bảng của thầy, chuỗi N01 → N05 → N06 → N28 → N10 → N37 → N01
-- **Cách làm:** đọc README, các báo cáo trong `report/`, minh chứng trong `report/evidence/`, AI_USAGE.md, CONTRIBUTIONS.md và cấu trúc mã nguồn; đối chiếu với yêu cầu Bài kiểm tra 3. Nhóm 05 không chạy lại bộ test của Nhóm 06 vì cần file CSDL lấy từ Google Drive.
+- **Cách làm:** nhóm mình đọc README, các file trong `report/` và `report/evidence/`, AI_USAGE.md, CONTRIBUTIONS.md, xem qua mã nguồn rồi so với yêu cầu của Bài kiểm tra 3. Nhóm mình chưa chạy lại test của N06 được vì cần tải file CSDL từ Google Drive.
 
 ## 1. Nhận xét chung
 
-ThamThuoc giải quyết một bài toán có ích: giúp người dùng phổ thông tra cứu thuốc, đọc đơn thuốc từ ảnh và rà soát tương tác thuốc dựa trên CSDL tham chiếu. Bài nộp có đủ hầu hết các hồ sơ thầy yêu cầu và trình bày rõ giới hạn của sản phẩm (chỉ để tham khảo, không thay thế bác sĩ hay dược sĩ). Điểm nổi bật nhất là các số liệu đều có file minh chứng đi kèm.
+ThamThuoc làm một bài toán khá thiết thực: giúp người dùng tra cứu thuốc, đọc đơn thuốc từ ảnh và kiểm tra tương tác thuốc dựa trên CSDL có sẵn. Bài nộp của N06 có gần đủ các hồ sơ thầy yêu cầu, và nhóm ghi rõ sản phẩm chỉ để tham khảo, không thay bác sĩ hay dược sĩ. Nhóm mình thấy điểm tốt nhất là số liệu nào cũng có file minh chứng đi kèm.
 
 ## 2. Điểm mạnh
 
@@ -36,4 +36,4 @@ ThamThuoc giải quyết một bài toán có ích: giúp người dùng phổ t
 
 ## 5. Đánh giá tổng thể
 
-Bài nộp của Nhóm 06 đầy đủ, minh bạch và có minh chứng tốt, đặc biệt ở phần kiểm thử và đánh giá AI. Các vấn đề ở mục 3 đều nhỏ và sửa nhanh được trong ngày; các góp ý ở mục 4 chủ yếu giúp tăng điểm Câu 4 (tái lập) và Câu 6 (khảo sát người dùng).
+Nhìn chung bài của N06 làm khá đầy đủ, phần kiểm thử và đánh giá AI làm tốt. Mấy lỗi ở mục 3 đều nhỏ, sửa trong ngày được. Các góp ý ở mục 4 nếu làm thêm thì sẽ giúp phần tái lập (Câu 4) và khảo sát (Câu 6) chắc hơn.

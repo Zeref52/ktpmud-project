@@ -1,6 +1,6 @@
 # Quyết định kiến trúc (ADR) của DietCare
 
-Mỗi quyết định ghi bối cảnh, lựa chọn, lý do và hệ quả. Minh chứng là Pull Request hoặc commit trong repo phát triển https://github.com/Zeref52/diet-control-system-KTPMUD-173820.
+Ghi lại các quyết định lớn của nhóm: vì sao đổi, chọn gì và ảnh hưởng ra sao. Minh chứng là các Pull Request, commit trong repo https://github.com/Zeref52/diet-control-system-KTPMUD-173820.
 
 ## ADR-01. Triển khai online miễn phí (Vercel + Neon) thay cho đóng gói Docker
 

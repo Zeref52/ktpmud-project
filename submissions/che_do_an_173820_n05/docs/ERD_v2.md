@@ -142,9 +142,9 @@ erDiagram
 
 Giá trị dinh dưỡng chỉ lưu **một lần** trong `foods` (theo khẩu phần chuẩn `serving_size`). `food_portions` chỉ lưu số gram của "1 bát", "1 ổ"; `food_components` chỉ lưu số gram của từng thành phần trong món ghép. Khi ghi bữa, `meal_items` lưu số gram thực ăn và nhãn khẩu phần, còn calo được tính lại từ `foods`. Nhờ vậy sửa số liệu một món thì mọi khẩu phần, món ghép đều đúng theo, không có hai nơi lưu cùng một con số.
 
-Trade-off: `meals.total_*` là cột tổng **cố ý lưu dư** để trang nhật ký và báo cáo đọc nhanh; hàm `recalcMeal` tính lại cột này trong cùng transaction mỗi khi thêm hoặc xóa món (`src/api-gateway/src/routes/diary.js`).
+Đánh đổi: `meals.total_*` là cột tổng nhóm **cố ý lưu thêm** để trang nhật ký và báo cáo đọc nhanh; hàm `recalcMeal` tính lại cột này trong cùng transaction mỗi khi thêm hoặc xóa món (`src/api-gateway/src/routes/diary.js`).
 
-## Khoảng trống đã biết
+## Những chỗ còn thiếu
 
 - `meals` chưa có ràng buộc duy nhất `(user_id, date, slot)`; hai yêu cầu thêm món gửi cùng lúc vào một bữa chưa có có thể tạo hai dòng bữa ăn. Hướng sửa: unique index một phần và `INSERT ... ON CONFLICT`.
 - Từ điển dữ liệu `report/dac-ta/Data_Dictionary.md` mới mô tả 8 bảng đầu; 7 bảng thêm sau được mô tả trong file này và comment của `schema.sql`.
