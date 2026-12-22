@@ -63,7 +63,8 @@ flowchart LR
 **Chạy trên máy.** Yêu cầu: Node.js 22, npm, Docker Desktop (để chạy PostgreSQL).
 
 ```bash
-git clone https://github.com/fossbk-spec/ktpmud-project.git
+# PR #94 chưa được merge nên thư mục nhóm chưa có trên nhánh main của repo lớp; lấy theo nhánh nộp bài:
+git clone -b submit/che_do_an-173820_n05 https://github.com/Zeref52/ktpmud-project.git
 cd ktpmud-project/submissions/che_do_an_173820_n05/src
 
 # 1. CSDL PostgreSQL bằng Docker
@@ -73,13 +74,13 @@ docker compose up -d
 # 2. Backend (cổng 3000)
 cd api-gateway
 cp .env.example .env                  # DB_PASSWORD trùng POSTGRES_PASSWORD; đặt JWT_SECRET riêng
-npm install
+npm ci                                # cài đúng phiên bản trong package-lock.json
 npm run db:setup                      # tạo 15 bảng, nạp 176 thực phẩm và 497 khẩu phần
 npm start                             # kiểm tra: http://localhost:3000/health trả {"status":"ok"}
 
 # 3. Frontend (cổng 5173), mở terminal khác
 cd ../frontend
-npm install
+npm ci                                # cài đúng phiên bản trong package-lock.json
 npm run dev                           # mở http://localhost:5173
 
 # 4. Chạy test (cần PostgreSQL ở bước 1; test xóa dữ liệu người dùng nên dùng CSDL riêng cho test)
@@ -88,6 +89,13 @@ npm test                              # kết quả mong đợi: 6 suite, 96/96 
 ```
 
 Không commit file `.env` thật. Biến môi trường mẫu nằm trong `src/.env.example` và `src/api-gateway/.env.example`.
+
+**Lỗi hay gặp khi cài:**
+- `password authentication failed for user "postgres"` ở bước `db:setup`: `DB_PASSWORD` trong `api-gateway/.env` chưa trùng `POSTGRES_PASSWORD` trong `src/.env`.
+- `docker compose up` báo cổng 5432 đã bị dùng: máy đang chạy sẵn một PostgreSQL khác; tắt nó đi hoặc đổi cổng trong `docker-compose.yml` và `DB_PORT`.
+- Dùng `npm install` thay cho `npm ci` với npm 10 sẽ làm `frontend/package-lock.json` đổi vài dòng (không ảnh hưởng chạy), nên dùng `npm ci`.
+
+Nhóm đã làm lại toàn bộ các bước trên một máy sạch ngày 22/12/2026, nhật ký ở [`report/kiem-chung/log_may_sach_20261222.txt`](report/kiem-chung/log_may_sach_20261222.txt).
 
 **Dữ liệu/tài khoản mẫu (synthetic):** tài khoản demo ở đầu trang là tài khoản giả lập, không gắn với người thật. Bảng thực phẩm là giá trị dinh dưỡng trung bình tham khảo Bảng thành phần dinh dưỡng thực phẩm Việt Nam (Bộ Y tế, 2017), không chứa dữ liệu cá nhân.
 
@@ -138,5 +146,7 @@ Không commit file `.env` thật. Biến môi trường mẫu nằm trong `src/.
 | Bảo mật và đánh giá AI (OCR) | [`report/BaoCao_BaoMat_DanhGiaAI.md`](report/BaoCao_BaoMat_DanhGiaAI.md), [`report/ocr_eval/`](report/ocr_eval/) |
 | Review chéo nhóm 06 | [`report/ReviewCheo_N06.md`](report/ReviewCheo_N06.md) |
 | Khai báo AI, bảng phân công | [`AI_USAGE.md`](AI_USAGE.md), [`PHAN_CONG.md`](PHAN_CONG.md) |
+| Trả lời câu hỏi phản biện | [`PHAN_BIEN.md`](PHAN_BIEN.md) |
+| Phân loại 501 file của PR | [`report/PhanLoai_File_PR.csv`](report/PhanLoai_File_PR.csv) |
 | Sơ đồ Use Case, Sequence, luồng nhập liệu, DFD | [`docs/`](docs/) |
 | Ảnh chụp màn hình | [`report/screenshots/`](report/screenshots/) |
